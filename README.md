@@ -126,11 +126,19 @@ Open index.html in your browser
 ├── index.html
 ├── style.css
 ├── script.js
-├── server/
-│   ├── server.js
-│   └── package.json
+├── package-lock.json
+├── .gitignore
+├── README.md
 ├── screenshots/
-└── README.md
+│   ├── engine.png
+│   ├── shame.png
+│   └── action.png
+└── server/
+    ├── server.js
+    ├── package.json
+    ├── package-lock.json
+    ├── .env.example
+    └── node_modules/ (ignored in Git)
 
 ---
 
