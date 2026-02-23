@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Procrastination Engine</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="bg">
+    <div class="noise" aria-hidden="true"></div>
+    <div class="glow g1" aria-hidden="true"></div>
+    <div class="glow g2" aria-hidden="true"></div>
+  </div>
+
+  <main class="wrap">
+    <header class="top">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">⏳</div>
+        <div>
+          <h1>Procrastination Engine</h1>
+          <p class="sub">Turn delay into a mirror. Pay with time.</p>
+        </div>
+      </div>
+
+      <div class="meta">
+        <span class="pill" id="pillMode">LIGHT</span>
+        <span class="pill ghost" title="Saved state messages appear here">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="saved">Ready.</span>
+        </span>
+      </div>
+    </header>
+
+    <section id="start" class="card">
+      <div class="card-head">
+        <div class="card-title">
+          <h2>Start</h2>
+          <p class="muted">Name the thing. The engine will do the rest.</p>
+        </div>
+        <div class="badge">MVP</div>
+      </div>
+
+      <div class="field">
+        <label class="label" for="task">What are you avoiding?</label>
+        <input id="task" class="input" placeholder="e.g., SAT reading section..." maxlength="120" />
+        <div class="help">
+          <span class="muted">Keep it short. Specific pain is easier to weaponize.</span>
+          <span class="chars" id="chars">0 / 120</span>
+        </div>
+      </div>
+
+      <div class="row">
+        <button id="btnGenerate" class="btn primary">
+          <span class="ico" aria-hidden="true">⚡</span>
+          Generate excuse
+        </button>
+
+        <label class="switch" title="Light = teasing. Savage = personal.">
+          <input id="mode" type="checkbox" />
+          <span class="track" aria-hidden="true"></span>
+          <span class="txt">Savage mode</span>
+        </label>
+      </div>
+
+      <div class="tip">
+        <div class="tip-ico" aria-hidden="true">💀</div>
+        <div>
+          <div class="tip-title">Warning</div>
+          <div class="tip-text">Savage mode doesn’t insult you. It tells the truth out loud.</div>
+        </div>
+      </div>
+    </section>
+    
+    <!--engine-->
+<section id="engine" class="card hidden">
+  <div class="head">
+    <div>
+      <h2 class="title">The Engine</h2>
+      <p class="muted">Here’s your excuse. Here’s the receipt.</p>
+    </div>
+
+    <div class="chips">
+      <span class="chip live">LIVE</span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="k">Time wasted</div>
+      <div class="v" id="timeWasted">0 min</div>
+      <div class="bar"><div class="fill" id="barTime"></div></div>
+    </div>
+
+    <div class="stat">
+      <div class="k">Streak</div>
+      <div class="v" id="streak">0</div>
+      <div class="bar"><div class="fill" id="barStreak"></div></div>
+    </div>
+
+    <div class="stat">
+      <div class="k">Debt</div>
+      <div class="v" id="debt">0</div>
+      <div class="bar"><div class="fill" id="barDebt"></div></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panelTop">
+      <span class="tag" id="tag">EXCUSE</span>
+      <span class="muted" id="taskEcho"></span>
+    </div>
+
+    <h2 id="headline">...</h2>
+    <p id="detail" class="detail">...</p>
+
+    <div class="row">
+      <button id="btnProcrastinate" class="btn danger">
+        <span class="ico" aria-hidden="true">🪓</span>
+        Procrastinate
+      </button>
+
+      <button id="btnAct" class="btn good">
+        <span class="ico" aria-hidden="true">✅</span>
+        Do it now
+      </button>
+    </div>
+  </div>
+
+  <div class="row small">
+    <button id="btnReset" class="btn ghost">
+      <span class="ico" aria-hidden="true">🗑</span>
+      Reset
+    </button>
+
+    <button id="btnBack" class="btn ghost">
+      <span class="ico" aria-hidden="true">↩</span>
+      Change task
+    </button>
+  </div>
+
+  <!--Hell of Shame-->
+  <section id="shame" class="card">
+    <h3>Hell of Shame 🔥</h3>
+    <div id="shameList" class="shame-list"></div>
+  </section>
+</section>
+
+    <!--action-->
+    <section id="action" class="card hidden">
+      <div class="card-head">
+        <div class="card-title">
+          <h2>Action Mode</h2>
+          <p class="muted">One micro-win. Then you’re allowed to breathe.</p>
+        </div>
+        <div class="badge good">FOCUS</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-top">
+          <div class="tag goodtag">ACTION</div>
+          <div class="mini muted">Micro-step generated for you.</div>
+        </div>
+
+        <h3 id="microTitle">Your next micro-step</h3>
+        <p id="microStep" class="detail"></p>
+
+        <div class="timer">
+          <div class="timer-head">
+            <div class="timer-label muted">Countdown</div>
+            <div class="timer-pills">
+              <span class="pill tiny" id="pill5">5 min</span>
+              <span class="pill tiny active" id="pill10">10 min</span>
+            </div>
+          </div>
+
+          <div class="t" id="timer">10:00</div>
+
+          <div class="row">
+            <button id="btnStartTimer" class="btn primary">
+              <span class="ico" aria-hidden="true">▶</span>
+              Start
+            </button>
+            <button id="btnStopTimer" class="btn ghost">
+              <span class="ico" aria-hidden="true">⏸</span>
+              Stop
+            </button>
+            <button id="btnResetTimer" class="btn ghost">
+              <span class="ico" aria-hidden="true">↺</span>
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <button id="btnDone" class="btn good">
+          <span class="ico" aria-hidden="true">🏁</span>
+          Done
+        </button>
+        <button id="btnBail" class="btn danger">
+          <span class="ico" aria-hidden="true">🫠</span>
+          Nah, back to excuses
+        </button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="foot-left muted">Local-only. No accounts. No mercy.</div>
+      <div class="foot-right muted">v0.1</div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
